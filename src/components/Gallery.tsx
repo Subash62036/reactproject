@@ -1,5 +1,5 @@
 
-import Interior from '../assests/images/Interior.jpeg';
+import Interior from '../assests/images/Interior_after.jpeg';
 import Commercial from '../assests/images/Commercial.jpeg';
 import Premium from '../assests/images/Premium.jpeg';
 import Damp_proofing from '../assests/images/Damp_proofing.jpeg';

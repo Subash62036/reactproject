@@ -3,9 +3,19 @@ import { ArrowRight, Star } from 'lucide-react';
 /* ===============================
    IMAGE IMPORTS
    =============================== */
-import interiorBefore from '../assests/images/Interior.jpeg';
-import interiorAfter from '../assests/images/Interior.jpeg';
-import Premium from '../assests/images/Premium.jpeg';
+import InteriorBefore from '../assests/images/Interior_before.jpeg';
+import InteriorAfter from '../assests/images/Interior_after.jpeg';
+
+import CommercialBefore from '../assests/images/Commercial_after.jpeg';
+import CommercialAfter from '../assests/images/Commercial.jpeg';
+
+import DampBefore from '../assests/images/Damp_proofing.jpeg';
+import DampAfter from '../assests/images/Damp_proofing_After.jpeg';
+
+import WallRenovation from '../assests/images/Wall_renovation.jpeg';
+
+import TextureBefore from '../assests/images/Color_consultation.jpeg';
+import TextureAfter from '../assests/images/Color_consultation_after.jpeg';
 
 /* ===============================
    DATA
@@ -19,8 +29,8 @@ const portfolioProjects = [
     description: 'Complete interior painting with custom wall finishes',
     rating: 5,
     details: 'Premium Berger paint with texture work. Client satisfaction: Outstanding',
-    beforeImage: interiorBefore,
-    afterImage: Premium
+    beforeImage: InteriorBefore,
+    afterImage: InteriorAfter
   },
   {
     id: 2,
@@ -30,8 +40,8 @@ const portfolioProjects = [
     description: 'Large-scale exterior coating and weatherproofing',
     rating: 5,
     details: 'Weather-resistant coating applied. Project completed on schedule',
-    beforeImage: interiorBefore,
-    afterImage: interiorAfter
+    beforeImage: CommercialBefore,
+    afterImage: CommercialAfter
   },
   {
     id: 3,
@@ -41,8 +51,8 @@ const portfolioProjects = [
     description: 'Advanced damp proofing and waterproofing treatment',
     rating: 5,
     details: 'Dr. Fixit waterproofing system used for long-term protection',
-    beforeImage: interiorBefore,
-    afterImage: interiorAfter
+    beforeImage: DampBefore,
+    afterImage: DampAfter
   },
   {
     id: 4,
@@ -52,8 +62,8 @@ const portfolioProjects = [
     description: 'Complete wall repair and restoration project',
     rating: 5,
     details: 'Surface preparation and structural repair completed',
-    beforeImage: interiorBefore,
-    afterImage: interiorAfter
+    beforeImage: WallRenovation,
+    afterImage: WallRenovation
   },
   {
     id: 5,
@@ -63,8 +73,8 @@ const portfolioProjects = [
     description: 'Premium texture and stencil art work',
     rating: 5,
     details: 'Designer finishes with custom patterns and textures',
-    beforeImage: interiorBefore,
-    afterImage: interiorAfter
+    beforeImage: TextureBefore,
+    afterImage: TextureAfter
   },
   {
     id: 6,
@@ -74,8 +84,8 @@ const portfolioProjects = [
     description: 'Cool & Seal roof treatment application',
     rating: 5,
     details: 'Improved insulation and water resistance achieved',
-    beforeImage: interiorBefore,
-    afterImage: interiorAfter
+    beforeImage: DampBefore,
+    afterImage: DampAfter
   }
 ];
 
@@ -87,7 +97,7 @@ export default function Portfolio() {
     <section className="py-20 bg-soft-gray">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Header */}
+        {/* HEADER */}
         <div className="text-center mb-16">
           <div className="inline-block mb-4 px-4 py-2 bg-gold/20 rounded-full">
             <span className="text-gold font-semibold text-sm uppercase tracking-wide">
@@ -98,24 +108,38 @@ export default function Portfolio() {
             Portfolio & Case Studies
           </h2>
           <p className="text-xl text-muted max-w-2xl mx-auto">
-            Explore our completed projects across Kolkata and West Bengal
+            Real painting & damp proofing projects by Royal India
           </p>
         </div>
 
-        {/* Portfolio Grid */}
+        {/* PORTFOLIO GRID */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {portfolioProjects.map((project) => (
             <div
               key={project.id}
               className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition border border-soft-gray hover:border-gold/30"
             >
-              {/* Images */}
+
+              {/* IMAGES */}
               <div className="relative h-48 overflow-hidden">
+
+                {/* Mobile */}
                 <div className="grid grid-cols-2 h-full md:hidden">
-                  <img src={project.beforeImage} className="object-cover" />
-                  <img src={project.afterImage} className="object-cover" />
+                  <div className="relative">
+                    <img src={project.beforeImage} className="w-full h-full object-cover" />
+                    <span className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                      Before
+                    </span>
+                  </div>
+                  <div className="relative">
+                    <img src={project.afterImage} className="w-full h-full object-cover" />
+                    <span className="absolute bottom-2 right-2 bg-gold text-charcoal text-xs px-2 py-1 rounded font-semibold">
+                      After
+                    </span>
+                  </div>
                 </div>
 
+                {/* Desktop Hover */}
                 <div className="hidden md:block h-full relative">
                   <img
                     src={project.beforeImage}
@@ -125,15 +149,30 @@ export default function Portfolio() {
                     src={project.afterImage}
                     className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
+
+                  <span className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded group-hover:opacity-0 transition">
+                    Before
+                  </span>
+                  <span className="absolute bottom-2 right-2 bg-gold text-charcoal text-xs px-2 py-1 rounded font-semibold opacity-0 group-hover:opacity-100 transition">
+                    After
+                  </span>
                 </div>
               </div>
 
-              {/* Content */}
+              {/* CONTENT */}
               <div className="p-6">
-                <p className="text-sm text-gold font-semibold uppercase">{project.category}</p>
-                <h3 className="text-lg font-bold text-charcoal mt-1">{project.title}</h3>
-                <p className="text-sm text-muted">{project.location}</p>
-                <p className="text-sm text-muted mt-3">{project.description}</p>
+                <p className="text-sm text-gold font-semibold uppercase">
+                  {project.category}
+                </p>
+                <h3 className="text-lg font-bold text-charcoal mt-1">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-muted">
+                  {project.location}
+                </p>
+                <p className="text-sm text-muted mt-3">
+                  {project.description}
+                </p>
 
                 <div className="flex items-center mt-4">
                   {[...Array(project.rating)].map((_, i) => (
@@ -149,40 +188,38 @@ export default function Portfolio() {
           ))}
         </div>
 
-        {/* Real Transformation Statement */}
+        {/* REAL PROJECT NOTE */}
         <div className="mt-20 text-center max-w-3xl mx-auto">
-          <h3 className="text-3xl font-bold text-charcoal mb-4">
+          <h3 className="text-3xl font-bold mb-4">
             Real Transformations, Real Homes
           </h3>
           <p className="text-lg text-muted">
-            All images shown are from real Royal India projects — no stock photos.
+            Every image is from actual Royal India projects — no stock photos.
           </p>
         </div>
 
-        {/* Work Process */}
+        {/* PROCESS */}
         <div className="mt-20 bg-white rounded-xl p-12 border border-soft-gray">
           <h3 className="text-3xl font-bold text-center mb-10">
-            Our Simple Work Process
+            Our Work Process
           </h3>
           <div className="grid md:grid-cols-4 gap-8 text-center">
-            {['Free Consultation', 'Free Estimate', 'Execution', 'Final Handover'].map(
-              (step, i) => (
-                <div key={i}>
-                  <div className="text-4xl font-bold text-gold mb-2">
-                    {`0${i + 1}`}
-                  </div>
-                  <p className="font-semibold">{step}</p>
+            {['Free Consultation', 'Free Estimate', 'Execution', 'Final Handover'].map((step, i) => (
+              <div key={i}>
+                <div className="text-4xl font-bold text-gold mb-2">
+                  0{i + 1}
                 </div>
-              )
-            )}
+                <p className="font-semibold">{step}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Why Choose */}
+        {/* WHY CHOOSE */}
         <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             'Premium Materials',
-            'Expert Team',
+            'Expert Painters',
             'On-Time Delivery',
             'Affordable Pricing',
             'Trusted in Kolkata',
